@@ -50,8 +50,14 @@
 
   /* ---------- Pages ---------- */
   .page{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
-        padding:28px 20px;z-index:5;pointer-events:none;overflow-y:auto;overscroll-behavior:contain}
-  .page>*{pointer-events:auto}
+        padding:32px 20px 92px;z-index:5;pointer-events:none;overflow-x:hidden;overflow-y:auto;
+        overscroll-behavior:contain;gap:12px;width:100%;max-width:100%}
+  .page>*{pointer-events:auto;flex:0 0 auto;max-width:100%;min-width:0}
+  h1{width:min(100%,1100px);max-width:100%;overflow-wrap:anywhere}
+  h1 .name{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .friend-quote{flex:0 0 auto}
+  .nav{width:min(100%,1000px);padding:0 8px}
+  .nav button{max-width:100%;white-space:normal}
   .page.active{display:flex;animation:pageIn .8s cubic-bezier(.2,.9,.3,1.2)}
   @keyframes pageIn{from{opacity:0;transform:scale(.88) translateY(40px)}to{opacity:1;transform:none}}
 
@@ -187,12 +193,21 @@
   .tag{background:var(--glass);border:1px solid var(--line);padding:8px 18px;border-radius:20px;color:var(--gold);font-weight:600;
        backdrop-filter:blur(6px);animation:bob 2.5s ease-in-out infinite}
 
+  /* Final page: stack every element with natural height and consistent spacing. */
+  #page4{justify-content:flex-start;padding-top:34px;padding-bottom:104px;gap:14px}
+  #page4 h1{font-size:clamp(30px,4.2vw,54px);line-height:1.18}
+  #page4 h1 .name{display:block;font-size:clamp(42px,6.4vw,78px);line-height:1.25;padding:4px 8px}
+  #page4 .friend-quote{width:min(760px,94vw);margin:0 auto}
+  #page4 .letter{width:min(760px,94vw);max-width:760px;margin:0;padding:24px 28px;min-height:0}
+  #page4 .tags{width:min(900px,94vw);gap:10px}
+  #page4 .nav{margin-top:4px;gap:10px}
+
   /* ---------- Misc ---------- */
   canvas{position:fixed;inset:0;pointer-events:none;z-index:40}
   #sound{position:fixed;top:14px;right:14px;z-index:60;padding:10px 14px;font-size:18px}
   .spark{position:fixed;pointer-events:none;z-index:45;font-size:16px;animation:sp .9s forwards}
   @keyframes sp{to{transform:translateY(-40px) scale(0);opacity:0}}
-  .dots{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:60}
+  .dots{position:fixed;bottom:58px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:60}
   .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
   .dots i.on{background:var(--teal);transform:scale(1.4);box-shadow:0 0 10px var(--teal)}
 
@@ -201,7 +216,15 @@
     html,body{height:100%;min-height:100svh;overflow:hidden}
     .page{overflow-y:auto;justify-content:flex-start;padding:54px 14px 76px}
     .friend-quote{margin:2px auto 14px;padding:11px 14px;width:min(560px,94vw)}
-    #page1,#page4{justify-content:center}
+    #page1{justify-content:center}
+    #page4{justify-content:flex-start;padding:26px 12px 104px;gap:12px}
+    #page4 h1{font-size:clamp(26px,7vw,36px);line-height:1.2}
+    #page4 h1 .name{font-size:clamp(34px,9vw,54px);line-height:1.25}
+    #page4 .friend-quote{width:100%;padding:12px 14px;font-size:13px;margin:0}
+    #page4 .letter{width:100%;padding:18px 16px;margin:0;min-height:0}
+    #page4 .tags{width:100%;gap:8px}
+    #page4 .nav{width:100%;margin-top:2px;gap:8px}
+    #page4 .nav button{flex:1 1 140px;padding:11px 12px;font-size:13px}
     h1{font-size:clamp(26px,8vw,38px)}
     h1 .name{font-size:clamp(38px,12vw,60px);padding:2px 4px}
     p.sub{margin:10px 0 16px;font-size:14px}
@@ -231,6 +254,10 @@
 
   @media (max-width: 390px){
     .page{padding-left:8px;padding-right:8px}
+    #page4{padding-left:9px;padding-right:9px}
+    #page4 h1 .name{font-size:clamp(31px,8.5vw,42px)}
+    #page4 .letter p{overflow-wrap:anywhere}
+    #page4 .nav button{flex-basis:100%}
     .cake-wrap{transform:scale(.72);margin:-20px 0 -18px}
     .gifts{gap:18px 8px;padding-top:64px}
     .gift{width:104px}
@@ -238,7 +265,9 @@
   }
 
   @media (max-height: 700px) and (min-width: 701px){
-    .page{justify-content:flex-start;padding-top:24px;padding-bottom:58px;overflow-y:auto}
+    .page{justify-content:flex-start;padding-top:24px;padding-bottom:96px;overflow-y:auto}
+    #page4{padding-top:22px;gap:10px}
+    #page4 h1 .name{font-size:clamp(40px,5vw,66px)}
     .friend-quote{margin:2px auto 12px}
     .cake-wrap{transform:scale(.82);margin:-8px 0 0}
     .gifts{padding-top:54px}
@@ -268,6 +297,7 @@
   .creator-credit strong{color:#ffe29a;font-weight:700}
   @media(max-width:700px){
     .creator-credit{bottom:8px;font-size:10px;padding:6px 12px}
+    .dots{bottom:48px}
   }
 
 </style>
