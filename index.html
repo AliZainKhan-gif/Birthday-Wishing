@@ -300,6 +300,45 @@
     .dots{bottom:48px}
   }
 
+
+  /* Fix: birthday message must wrap inside its card and the card must grow. */
+  #page4 .letter{
+    display:block !important;
+    box-sizing:border-box !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:visible !important;
+    flex:0 0 auto !important;
+    align-self:stretch !important;
+    width:100% !important;
+    max-width:760px !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+  }
+  #page4 .letter h3{
+    max-width:100%;
+    overflow-wrap:anywhere;
+    line-height:1.35;
+  }
+  #page4 .letter p{
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    height:auto !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+    word-break:normal !important;
+    line-height:1.75;
+  }
+  #page4 #typed{
+    display:inline !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+    word-break:normal !important;
+  }
+  #page4 .cursor{vertical-align:baseline}
+
 </style>
 </head>
 <body>
