@@ -8,31 +8,49 @@
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --gold:#ffd27a; --rose:#ff8fb8; --cream:#fff4d6; --ink:#2b0a3d;
-    --glass:rgba(255,255,255,.10); --line:rgba(255,255,255,.22);
+    --gold:#ffd166; --rose:#65e6d5; --cream:#f4f8ff; --ink:#092033;
+    --glass:rgba(255,255,255,.09); --line:rgba(183,220,239,.24);
+    --navy:#071a2f; --blue:#123b63; --teal:#16b8a6;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%;overflow:hidden}
   body{
     font-family:'Poppins',system-ui,sans-serif;color:var(--cream);text-align:center;
-    background:linear-gradient(-45deg,#12062a,#2d0b4e,#5b1456,#0f1b3d);
+    background:linear-gradient(-45deg,#061426,#0b2944,#123b63,#092f3c);
     background-size:400% 400%;animation:bg 18s ease infinite;
+    min-height:100svh;
   }
   @keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
 
   /* ---------- Typography ---------- */
   h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(30px,5.5vw,54px);line-height:1.2;
-     color:var(--cream);text-shadow:0 0 24px rgba(255,210,122,.45)}
+     color:var(--cream);text-shadow:0 8px 28px rgba(0,0,0,.28)}
   h1 .name{display:inline-block;font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(46px,9vw,92px);
-     background:linear-gradient(90deg,#ffd27a,#ff8fb8,#ffd27a);background-size:200%;
+     background:linear-gradient(90deg,#ffe29a,#65e6d5,#ffe29a);background-size:200%;
      -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite;
-     padding:4px 10px;filter:drop-shadow(0 4px 14px rgba(255,143,184,.35))}
+     padding:4px 10px;filter:drop-shadow(0 4px 14px rgba(101,230,213,.24))}
   @keyframes shine{to{background-position:200% 0}}
-  p.sub{color:#f1defc;margin:14px 0 22px;font-size:clamp(14px,2.4vw,18px);letter-spacing:.4px}
+  p.sub{color:#d7e8f7;margin:14px 0 18px;font-size:clamp(14px,2.4vw,18px);letter-spacing:.4px}
+
+  /* ---------- Friendship quotes ---------- */
+  .friend-quote{
+    width:min(560px,92vw);margin:4px auto 18px;padding:13px 20px;
+    color:#e7f4ff;font-size:clamp(12px,1.8vw,15px);line-height:1.7;
+    background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(101,230,213,.07));
+    border:1px solid rgba(183,220,239,.24);border-left:3px solid var(--gold);
+    border-radius:15px;box-shadow:0 10px 28px rgba(0,0,0,.13);
+    backdrop-filter:blur(10px);
+  }
+  .friend-quote strong{display:block;color:var(--gold);font-size:.9em;letter-spacing:.4px;margin-top:4px}
+  .friend-label{color:#9deadd;font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;margin:0 0 8px}
+  .letter{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(101,230,213,.06));}
+  .modal .inner{background:linear-gradient(155deg,rgba(15,53,78,.98),rgba(7,26,47,.98));}
+  .star{background:#dff8ff}
+  .tag{color:#ffe29a}
 
   /* ---------- Pages ---------- */
   .page{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
-        padding:20px;z-index:5;pointer-events:none}
+        padding:28px 20px;z-index:5;pointer-events:none;overflow-y:auto;overscroll-behavior:contain}
   .page>*{pointer-events:auto}
   .page.active{display:flex;animation:pageIn .8s cubic-bezier(.2,.9,.3,1.2)}
   @keyframes pageIn{from{opacity:0;transform:scale(.88) translateY(40px)}to{opacity:1;transform:none}}
@@ -40,19 +58,23 @@
   /* ---------- Buttons & input ---------- */
   button{font-family:'Poppins',sans-serif;font-weight:600;background:linear-gradient(135deg,var(--gold),var(--rose));
     color:var(--ink);border:none;padding:14px 30px;border-radius:40px;font-size:16px;cursor:pointer;
-    box-shadow:0 8px 26px rgba(255,143,184,.35);transition:.25s}
-  button:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 12px 32px rgba(255,210,122,.5)}
+    box-shadow:0 8px 26px rgba(22,184,166,.22);transition:.25s}
+  button:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 12px 32px rgba(101,230,213,.28)}
   button:active{transform:scale(.96)}
+  button:focus-visible,input:focus-visible{outline:3px solid rgba(101,230,213,.75);outline-offset:3px}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  }
   button.ghost{background:var(--glass);color:var(--cream);border:1.5px solid var(--line);backdrop-filter:blur(8px);box-shadow:none}
   button.locked{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
   button.locked:hover{transform:none;box-shadow:none}
   input{font-family:'Poppins',sans-serif;padding:15px 24px;border:1.5px solid var(--line);border-radius:40px;font-size:17px;
     outline:none;text-align:center;width:min(330px,82vw);color:var(--cream);background:var(--glass);backdrop-filter:blur(8px)}
-  input::placeholder{color:#cdb4e6}
+  input::placeholder{color:#a9c2d8}
   input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,210,122,.2)}
   input.bad{border-color:#ff6b8b;animation:shakeX .45s}
   @keyframes shakeX{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
-  .err{min-height:24px;margin:10px 0 14px;color:#ff9db4;font-size:14px;font-weight:500}
+  .err{min-height:24px;margin:10px 0 14px;color:#ffb4bd;font-size:14px;font-weight:500}
   .nav{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 
   /* ---------- Stars + Balloons ---------- */
@@ -70,9 +92,9 @@
   @keyframes bob{50%{transform:translateY(-10px)}}
   .cake{position:relative;width:230px;margin:0 auto}
   .layer{height:54px;border-radius:14px;margin:0 auto;position:relative;box-shadow:0 8px 18px rgba(0,0,0,.3)}
-  .l1{width:230px;background:linear-gradient(#ff8fb8,#e0457f)}
-  .l2{width:180px;background:linear-gradient(#ffe9f3,#ffb3d1);margin-bottom:-4px}
-  .l3{width:130px;background:linear-gradient(#fff,#ffd6e8);margin-bottom:-4px}
+  .l1{width:230px;background:linear-gradient(#65e6d5,#168f91)}
+  .l2{width:180px;background:linear-gradient(#f5fbff,#a9dce8);margin-bottom:-4px}
+  .l3{width:130px;background:linear-gradient(#fff,#d9f5f0);margin-bottom:-4px}
   .layer::before{content:'';position:absolute;top:0;left:0;right:0;height:16px;border-radius:14px 14px 40% 40%;
     background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 30px);opacity:.85}
   .plate{width:280px;height:14px;background:linear-gradient(#fff,#d9c8ee);border-radius:50%;margin:0 auto;box-shadow:0 8px 20px rgba(0,0,0,.35)}
@@ -92,8 +114,8 @@
   .gifts{display:flex;gap:46px;flex-wrap:wrap;justify-content:center;padding:100px 10px 10px}
   .gift{--c1:#8f5bff;--c2:#4a1fb8;--r1:#ffe29a;--r2:#ffb300;
         position:relative;width:140px;height:130px;cursor:pointer;animation:bob 2.6s ease-in-out infinite}
-  .gift.g2{--c1:#ff8fb8;--c2:#d6336c;--r1:#ffffff;--r2:#ffd9e8;animation-delay:.4s}
-  .gift.g3{--c1:#2fe0c1;--c2:#0b8f84;--r1:#ffe29a;--r2:#ffb300;animation-delay:.8s}
+  .gift.g2{--c1:#65e6d5;--c2:#147d83;--r1:#ffffff;--r2:#ffe29a;animation-delay:.4s}
+  .gift.g3{--c1:#5b91d8;--c2:#214b83;--r1:#ffe29a;--r2:#ffb300;animation-delay:.8s}
   .gift:hover:not(.open){animation:wiggle .6s infinite}
   @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg) scale(1.05)}75%{transform:rotate(5deg) scale(1.05)}}
   .gift.open{animation:none}
@@ -172,7 +194,82 @@
   @keyframes sp{to{transform:translateY(-40px) scale(0);opacity:0}}
   .dots{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:60}
   .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
-  .dots i.on{background:var(--gold);transform:scale(1.4);box-shadow:0 0 10px var(--gold)}
+  .dots i.on{background:var(--teal);transform:scale(1.4);box-shadow:0 0 10px var(--teal)}
+
+  /* ---------- Responsive layout ---------- */
+  @media (max-width: 700px){
+    html,body{height:100%;min-height:100svh;overflow:hidden}
+    .page{overflow-y:auto;justify-content:flex-start;padding:54px 14px 76px}
+    .friend-quote{margin:2px auto 14px;padding:11px 14px;width:min(560px,94vw)}
+    #page1,#page4{justify-content:center}
+    h1{font-size:clamp(26px,8vw,38px)}
+    h1 .name{font-size:clamp(38px,12vw,60px);padding:2px 4px}
+    p.sub{margin:10px 0 16px;font-size:14px}
+    button{padding:12px 22px;font-size:14px}
+    input{font-size:16px;width:min(320px,90vw);padding:13px 18px}
+    .cake-wrap{transform:scale(.82);margin:-10px 0 -2px}
+    #hint{min-height:20px;margin-bottom:6px;font-size:13px}
+    .gifts{gap:28px 18px;padding:76px 4px 8px}
+    .gift{width:112px;height:108px}
+    .gift.g1,.gift.g2,.gift.g3{margin:0}
+    .gift .box{left:5px;right:5px;height:76px}
+    .gift .lid{bottom:70px;height:36px}
+    .gift .bow{top:-24px;transform:translateX(-50%) scale(.82)}
+    .gift .item{font-size:44px;bottom:48px}
+    .gift.open .item{transform:translateX(-50%) translateY(-68px) scale(1.25) rotate(360deg)}
+    .tap{bottom:-34px;font-size:10px;padding:4px 9px}
+    .rays{bottom:55px;width:220px;height:220px;margin-left:-110px}
+    .nav{margin-top:16px;gap:8px}
+    .letter{width:min(500px,92vw);margin:10px 0;padding:20px 18px;min-height:140px}
+    .letter h3{font-size:20px}
+    .letter p{font-size:14px;line-height:1.65}
+    .tag{padding:7px 12px;font-size:13px}
+    .modal .inner{width:calc(100vw - 30px);max-width:340px;padding:26px 20px}
+    .modal .big{font-size:62px}
+    .modal h3{font-size:23px}
+  }
+
+  @media (max-width: 390px){
+    .page{padding-left:8px;padding-right:8px}
+    .cake-wrap{transform:scale(.72);margin:-20px 0 -18px}
+    .gifts{gap:18px 8px;padding-top:64px}
+    .gift{width:104px}
+    .nav button{padding:10px 14px}
+  }
+
+  @media (max-height: 700px) and (min-width: 701px){
+    .page{justify-content:flex-start;padding-top:24px;padding-bottom:58px;overflow-y:auto}
+    .friend-quote{margin:2px auto 12px}
+    .cake-wrap{transform:scale(.82);margin:-8px 0 0}
+    .gifts{padding-top:54px}
+  }
+
+  @media (max-height: 620px){
+    .page{padding-top:42px;padding-bottom:54px}
+    .cake-wrap{transform:scale(.68);margin:-25px 0 -25px}
+    .gifts{padding-top:58px}
+    .gift{transform:scale(.86)}
+    .letter{min-height:120px;margin:8px}
+  }
+
+  @media (hover:none){
+    button:hover{transform:none}
+  }
+
+  .creator-credit{
+    position:fixed;left:50%;bottom:12px;transform:translateX(-50%);
+    z-index:20;padding:7px 15px;border-radius:999px;
+    color:#d7e8f7;background:rgba(5,20,36,.72);
+    border:1px solid rgba(183,220,239,.22);
+    font-size:11px;letter-spacing:.7px;text-align:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.18);
+    backdrop-filter:blur(10px);white-space:nowrap;pointer-events:none;
+  }
+  .creator-credit strong{color:#ffe29a;font-weight:700}
+  @media(max-width:700px){
+    .creator-credit{bottom:8px;font-size:10px;padding:6px 12px}
+  }
+
 </style>
 </head>
 <body>
@@ -180,12 +277,16 @@
 <canvas id="fx"></canvas>
 <button id="sound" class="ghost" onclick="toggleSound()">🔊</button>
 <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+<div class="creator-credit">Created by <strong>Ali Zain Khan</strong></div>
 
 <!-- PAGE 1 : WELCOME -->
 <div class="page active" id="page1">
-  <h1>🎉 Happy Birthday 🎉<br><span class="name" id="nameDisplay">My Friend</span></h1>
-  <p class="sub">A special surprise is waiting for you ✨</p>
-  <input type="text" id="nameInput" placeholder="Enter birthday name..." maxlength="20" autocomplete="off">
+  <h1>🎉 Happy Birthday 🎉<br><span class="name" id="nameDisplay">Yasir Bilal Khan</span></h1>
+  <p class="sub">A special birthday surprise for an amazing friend ✨</p>
+  <div class="friend-quote">“Some people make life brighter just by being part of it. Today, we celebrate one of those people.”
+    <strong>Best Friend: Yasir Bilal Khan</strong>
+  </div>
+  <input type="text" id="nameInput" value="Yasir Bilal Khan" placeholder="Birthday name" maxlength="20" autocomplete="off">
   <div class="err" id="err"></div>
   <button onclick="startCelebration()">Start Celebration ➜</button>
 </div>
@@ -194,6 +295,9 @@
 <div class="page" id="page2">
   <h1>Make a Wish! 🌟</h1>
   <p class="sub">Click each candle (or press the button) to blow them out</p>
+  <div class="friend-quote">“A true friend adds warmth to every memory and hope to every new beginning.”
+    <strong>For our best friend, Yasir Bilal Khan</strong>
+  </div>
   <div class="cake-wrap">
     <div class="candles" id="candles">
       <div class="candle"><div class="flame"></div></div>
@@ -219,6 +323,9 @@
 <div class="page" id="page3">
   <h1>Your Gifts 🎁</h1>
   <p class="sub" id="giftHint">Tap each gift to unwrap it (0 of 3 opened)</p>
+  <div class="friend-quote">“Friendship isn't measured by the gifts we give, but by the memories and kindness we share.”
+    <strong>Best Friend: Yasir Bilal Khan</strong>
+  </div>
   <div class="gifts">
     <div class="gift g1" data-i="0">
       <div class="aura"></div><div class="rays"></div><div class="item">💎</div>
@@ -248,6 +355,9 @@
 <!-- PAGE 4 : FINAL -->
 <div class="page" id="page4">
   <h1>Happy Birthday <span class="name" id="nameDisplay2">My Friend</span> 🥳</h1>
+  <div class="friend-quote">“The best friendships make ordinary days unforgettable and life's journey more meaningful.”
+    <strong>Celebrating Yasir Bilal Khan — a truly special friend</strong>
+  </div>
   <div class="letter">
     <h3>💌 A Special Wish For You</h3>
     <p><span id="typed"></span><span class="cursor"></span></p>
